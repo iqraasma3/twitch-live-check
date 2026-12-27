@@ -13,6 +13,7 @@ jobs:
           URL="https://twitch-live.pages.dev/check"
           END=$((SECONDS + 20400))
           while [ $SECONDS -lt $END ]; do
-            curl -s -m 20 "$URL" -o /dev/null || true
+            code=$(curl -s -m 20 -o /tmp/out.json -w "%{http_code}" "$URL" || echo "000")
+            echo "$(date -u +%H:%M:%S) status=$code body=$(head -c 120 /tmp/out.json)"
             sleep 60
           done
