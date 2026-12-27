@@ -1,0 +1,18 @@
+name: twitch-live-check
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: check every minute
+        run: |
+          URL="https://twitch-live.pages.dev/check"
+          END=$((SECONDS + 20400))
+          while [ $SECONDS -lt $END ]; do
+            curl -s -m 20 "$URL" -o /dev/null || true
+            sleep 60
+          done
